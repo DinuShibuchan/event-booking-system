@@ -1,0 +1,211 @@
+{
+  "info": {
+    "name": "Event Management & Ticket Booking API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Venues",
+      "item": [
+        {
+          "name": "Create Venue",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Grand Auditorium\",\n  \"address\": \"100 Main St\",\n  \"max_capacity\": 500\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/venues"
+          }
+        },
+        {
+          "name": "List Venues",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/venues?page=1&limit=10"
+          }
+        },
+        {
+          "name": "Get Venue by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/venues/1"
+          }
+        },
+        {
+          "name": "Update Venue",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"max_capacity\": 600\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/venues/1"
+          }
+        },
+        {
+          "name": "Delete Venue",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/v1/venues/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Events",
+      "item": [
+        {
+          "name": "Create Event",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Go Summit 2026\",\n  \"description\": \"Annual Go conference\",\n  \"event_date\": \"2026-12-25\",\n  \"start_time\": \"09:00\",\n  \"end_time\": \"17:00\",\n  \"venue_id\": 1,\n  \"total_capacity\": 200\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/events"
+          }
+        },
+        {
+          "name": "List / Search / Filter Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/events?search=Go&status=upcoming&page=1&limit=10"
+          }
+        },
+        {
+          "name": "List Upcoming Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/events/upcoming"
+          }
+        },
+        {
+          "name": "List Available Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/events/available"
+          }
+        },
+        {
+          "name": "List Full Capacity Events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/events/full-capacity"
+          }
+        },
+        {
+          "name": "Get Tickets Booked Stats Per Event",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/events/stats/tickets-booked"
+          }
+        },
+        {
+          "name": "Get Event Bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/events/1/bookings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Attendees",
+      "item": [
+        {
+          "name": "Register Attendee",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Smith\",\n  \"email\": \"alice@example.com\",\n  \"phone\": \"+1-555-0101\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/attendees"
+          }
+        },
+        {
+          "name": "Get Attendee",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/attendees/1"
+          }
+        },
+        {
+          "name": "Update Attendee",
+          "request": {
+            "method": "PUT",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+1-555-0199\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/attendees/1"
+          }
+        },
+        {
+          "name": "Get Attendee Bookings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/attendees/1/bookings"
+          }
+        },
+        {
+          "name": "Get Top Bookers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/attendees/top-bookers"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Book Tickets",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"attendee_id\": 1,\n  \"event_id\": 1,\n  \"num_tickets\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/bookings"
+          }
+        },
+        {
+          "name": "Get Booking",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/bookings/1"
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/api/v1/bookings/1/cancel"
+          }
+        }
+      ]
+    }
+  ]
+}
